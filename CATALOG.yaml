@@ -330,6 +330,18 @@ skills:
       - phpIPAM
     status: stable
 
+  - id: juniper-junos
+    source: Christopher Huffman
+    title: Juniper Junos
+    summary: Covers Junos OS operations, including the commit model, routing protocols, MPLS, EVPN-VXLAN fabrics, Apstra and Mist, and NETCONF/PyEZ automation.
+    url: https://github.com/chrishuffman5/domain-expert/tree/main/plugins/networking/skills/juniper-junos
+    skill_url: https://github.com/chrishuffman5/domain-expert/blob/main/plugins/networking/skills/juniper-junos/SKILL.md
+    category: network
+    tags: [junos, juniper, evpn-vxlan, routing]
+    vendors:
+      - Juniper Junos
+    status: beta
+
   - id: load-balancing
     source: Itential
     title: Load Balancing
