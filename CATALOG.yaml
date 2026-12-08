@@ -198,6 +198,20 @@ skills:
       - Nautobot
     status: stable
 
+  - id: device-environment-assessment
+    source: Itential
+    title: Device Environment Assessment
+    summary: Check a switch or server's temperatures, fans, power supplies, and power budget, and report a finding per component.
+    url: https://github.com/itential/infra-agent-skills/tree/main/skills/device-environment-assessment
+    skill_url: https://github.com/itential/infra-agent-skills/blob/main/skills/device-environment-assessment/SKILL.md
+    category: network
+    tags: [hardware, environment, health-check, power, cooling]
+    vendors:
+      - NVIDIA Cumulus Linux
+      - DMTF Redfish
+      - Linux hwmon
+    status: beta
+
   - id: dhcp-scope-management
     source: Itential
     title: DHCP Scope Management
