@@ -264,6 +264,19 @@ skills:
       - PowerDNS Authoritative Server
     status: stable
 
+  - id: evpn-vxlan-segment-provisioning
+    source: Itential
+    title: EVPN-VXLAN Segment Provisioning
+    summary: Provision, read, and remove Layer 2 and Layer 3 tenant segments on EVPN-VXLAN fabrics whose switches are configured directly.
+    url: https://github.com/itential/infra-agent-skills/tree/main/skills/evpn-vxlan-segment-provisioning
+    skill_url: https://github.com/itential/infra-agent-skills/blob/main/skills/evpn-vxlan-segment-provisioning/SKILL.md
+    category: network
+    tags: [evpn, vxlan, segments, fabric]
+    vendors:
+      - FRRouting
+      - NVIDIA Cumulus Linux
+    status: beta
+
   - id: firewall-management
     source: Itential
     title: Firewall Management
