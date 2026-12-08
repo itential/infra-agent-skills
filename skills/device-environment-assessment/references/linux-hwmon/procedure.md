@@ -27,7 +27,8 @@ and the items include `input` (measured value), `min` and `max` (low and high li
 that feature. Each file holds a single number, and files are world readable.
 
 Raw values often need conversion, labels, and hiding of unused inputs, which the `sensors`
-command applies from its configuration; reading the files directly leaves that work to the reader. Identify a sensor by its label, not its number: there is no standard guaranteeing that the
+command applies from its configuration; reading the files directly leaves that work to the reader.
+Identify a sensor by its label, not its number: there is no standard guaranteeing that the
 second temperature sensor is the CPU, for example.
 
 ### 2. Temperatures
@@ -102,8 +103,7 @@ or "no finding". List sensors that return no data as not available.
 
 | Operation | Description | Category |
 |---|---|---|
-| Shell session on the host | Read attribute files under `/sys/class/hwmon/` | Execution |
-| `sensors` (lm-sensors) | Read the same interface with conversion and labels | Read |
+| Shell session on the host | Read attribute files under `/sys/class/hwmon/`, or run lm-sensors, which reads the same interface with conversion and labels | Execution |
 
 ## Verification checklist
 

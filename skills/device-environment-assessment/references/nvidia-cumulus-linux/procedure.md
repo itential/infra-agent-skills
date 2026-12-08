@@ -20,13 +20,13 @@ newer release exists; confirm command forms against the installed version.
 ### 1. Overall health
 
 Run `nv show system health`. It returns the switch's overall health with a list of any problems it
-detects. Treat any problem it lists as a finding and look for the component in the steps below. A clean result does not
-replace steps 2 to 5.
+detects. Treat any problem it lists as a finding and look for the component in the
+steps below. A clean result does not replace steps 2 to 5.
 
 ### 2. Temperatures
 
-Run `nv show platform environment temperature`. Each sensor row gives a current reading, low, high, and critical
-limits, and a state.
+Run `nv show platform environment temperature`. Each sensor row gives a current reading, low, high, and
+critical limits, and a state.
 
 - State is not `ok`: finding for that sensor, with the reading and the limits shown.
 - State `ok`: report the current value alongside that sensor's shown limits. No warning margin is
@@ -105,10 +105,8 @@ available.
 
 | Operation | Description | Category |
 |---|---|---|
-| SSH or console session | Run `nv show` and utility commands on the switch | Execution |
-| NVUE `nv show` | Read platform, environment, and health state | Read |
-| `smonctl` | Read unit-level fan, PSU, and temperature state | Read |
-| `sensors` | Read raw lm-sensors values with limits | Read |
+| SSH or console session | Run NVUE show commands and the hardware-monitoring utilities on the switch | Execution |
+| Platform state read | Read platform, environment, and health state through the switch's own tooling | Read |
 
 ## Verification checklist
 
