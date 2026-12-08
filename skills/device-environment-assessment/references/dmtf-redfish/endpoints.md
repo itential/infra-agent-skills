@@ -20,7 +20,7 @@ Source: DMTF Redfish Resource and Schema Guide (DSP2046) version 2024.4, retriev
 | Get power supply metrics | `GET /redfish/v1/Chassis/{ChassisId}/PowerSubsystem/PowerSupplies/{PowerSupplyId}/Metrics` | `InputPowerWatts`, `OutputPowerWatts` |
 | Get sensor | `GET /redfish/v1/Chassis/{ChassisId}/Sensors/{SensorId}` | `Reading`, `ReadingUnits`, `Status`, `Thresholds` (`UpperCaution`, `UpperCritical`, `UpperFatal`, `LowerCaution`, `LowerCritical`, `LowerFatal`, each with `Reading` and `Activation`) |
 | Get legacy thermal (deprecated) | `GET /redfish/v1/Chassis/{ChassisId}/Thermal` | `Temperatures[]` (`ReadingCelsius`, `UpperThresholdNonCritical`, `UpperThresholdCritical`, `UpperThresholdFatal`), `Fans[]` (`Reading`, `ReadingUnits`) |
-| Get legacy power (deprecated) | `GET /redfish/v1/Chassis/{ChassisId}/Power` | `PowerSupplies[]`, `PowerControl[]` (`PowerCapacityWatts`, `PowerAllocatedWatts`, `PowerAvailableWatts`) |
+| Get legacy power (deprecated) | `GET /redfish/v1/Chassis/{ChassisId}/Power` | `PowerSupplies[]`, `PowerControl[]` (`PowerConsumedWatts`, `PowerCapacityWatts`, `PowerAllocatedWatts`, `PowerAvailableWatts`) |
 
 Health values: `OK`, `Warning`, `Critical`. Line input values: `Normal`, `OutOfRange`, `LossOfInput`.
 Properties documented as nullable return `null` when the service has no value.

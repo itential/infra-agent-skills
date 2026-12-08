@@ -66,12 +66,11 @@ minimum number of fans needed, the maximum supported, the group members, and a s
 
 Retrieve the power subsystem and its power supply collection, then each supply. A supply's resource
 gives its status, its rated capacity in watts, and the line input status: `Normal`, `OutOfRange`
-(input voltage or current outside the normal range), or `LossOfInput` (no power at the input). Its
+(the feed is outside its tolerance window), or `LossOfInput` (nothing is arriving at the supply). Its
 metrics resource gives the measured input and output power.
 
 - Supply health not `OK`: finding for that supply.
-- Line input status `LossOfInput` (the service detects no power at the input) or `OutOfRange`
-  (input voltage or current outside normal operation): finding for the supply, quoting the status.
+- Line input status `LossOfInput` or `OutOfRange`: finding for the supply, quoting the status.
   Inference, not stated by the service: `LossOfInput` points at the feed to the supply rather than
   the supply itself.
 - The power subsystem lists supply redundancy groups with a type, the number of supplies needed,
@@ -80,8 +79,8 @@ metrics resource gives the measured input and output power.
 
 ### 6. Power budget
 
-Read from the power subsystem: the capacity in watts (either total supply capacity or a budget
-handed down by an upstream chassis), the power allocated to this chassis, and the power it has
+Read from the power subsystem: the capacity in watts (either the combined supply rating or a limit
+set by a parent chassis), the power allocated to this chassis, and the power it has
 requested. Requested power is a forward-looking figure and can sit above what the chassis draws
 right now.
 

@@ -23,8 +23,8 @@ Each sensor chip has a directory reachable through `/sys/class/hwmon/hwmon*`. Re
 chip name, always present) and, where present, `label` in each. Sensors are exposed as files named
 `<type><number>_<item>`: the types are `in` (voltage), `temp`, `fan`, `curr`, `power`, and `humidity`,
 and the items include `input` (measured value), `min` and `max` (low and high limits), `crit`,
-`label`, and `alarm`. All entries except `name` are optional and appear only when the hardware
-supports them. Each file holds a single number, and files are world readable.
+`label`, and `alarm`. Only `name` is always present; every other entry exists only if the chip has
+that feature. Each file holds a single number, and files are world readable.
 
 Raw values often need conversion, labels, and hiding of unused inputs, which the `sensors`
 command applies from its configuration; reading the files directly leaves that work to the reader. Identify a sensor by its label, not its number: there is no standard guaranteeing that the
@@ -38,9 +38,9 @@ For each `temp<N>`: read `temp<N>_input` (millidegrees Celsius) and the limits t
 
 - `temp<N>_alarm`, or a limit alarm such as `temp<N>_crit_alarm`, equals 1: finding at the severity
   the limit implies (`max`, `crit`, `emergency`).
-- No alarm attribute present: compare the reading with that sensor's own limits. The drivers do not
-  compare readings with limits themselves, so an alarm exists only when the chip reports it.
-- `temp<N>_fault` equals 1: the measurement is not to be trusted (for example an open sensor);
+- No alarm attribute present: compare the reading with that sensor's own limits. The kernel
+  does no comparison itself, so an alarm exists only when the chip's own logic raises it.
+- `temp<N>_fault` equals 1: treat the reading as invalid (for example an open sensor);
   finding is "sensor fault", not a temperature finding.
 - Some chips report temperature as a voltage (millivolts) because the conversion needs functions the
   kernel lacks; those need user-space conversion, which `sensors` provides.
@@ -50,7 +50,7 @@ For each `temp<N>`: read `temp<N>_input` (millidegrees Celsius) and the limits t
 For each `fan<N>`: read `fan<N>_input` and, where present, `fan<N>_min`, `fan<N>_max`.
 
 - `fan<N>_alarm` or `fan<N>_min_alarm` equals 1: finding.
-- `fan<N>_fault` equals 1: the measurement is not to be trusted (for example an unconnected fan):
+- `fan<N>_fault` equals 1: treat the reading as invalid (for example an unconnected fan):
   finding is "sensor fault".
 - A reading of 0 with no alarm or fault attribute: report with the value; the interface does not
   say whether that fan is expected to be present.
@@ -59,8 +59,8 @@ For each `fan<N>`: read `fan<N>_input` and, where present, `fan<N>_min`, `fan<N>
 
 Where a power meter exists, `power<N>_input` is the instantaneous power and `power<N>_average` the
 average, in microwatts. Limits that may exist: `power<N>_cap` (the level above which the system
-should act to reduce power), `power<N>_max`, `power<N>_crit` (the level at which drastic action,
-such as shutdown, is expected), and `power<N>_rated_max`. Energy counters use microjoules.
+should act to reduce power), `power<N>_max`, `power<N>_crit` (the point where the system is expected
+to cut power), and `power<N>_rated_max`. Energy counters use microjoules.
 
 - `power<N>_crit_alarm`, `power<N>_max_alarm`, or `power<N>_cap_alarm` equals 1: finding.
 - Input above the exposed `cap` or `max`: finding, reported with the numbers.

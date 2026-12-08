@@ -19,14 +19,14 @@ newer release exists; confirm command forms against the installed version.
 
 ### 1. Overall health
 
-Run `nv show system health`. It reports the switch's health and describes any issues. Treat any
-issue it lists as a finding and look for the component in the steps below. A clean result does not
+Run `nv show system health`. It returns the switch's overall health with a list of any problems it
+detects. Treat any problem it lists as a finding and look for the component in the steps below. A clean result does not
 replace steps 2 to 5.
 
 ### 2. Temperatures
 
-Run `nv show platform environment temperature`. Each sensor shows its critical, maximum, minimum,
-and current temperature and a state.
+Run `nv show platform environment temperature`. Each sensor row gives a current reading, low, high, and critical
+limits, and a state.
 
 - State is not `ok`: finding for that sensor, with the reading and the limits shown.
 - State `ok`: report the current value alongside that sensor's shown limits. No warning margin is
@@ -34,8 +34,8 @@ and current temperature and a state.
 - Sensors differ by switch model; identify a sensor by its name, not its position in the list.
 
 Raw cross-check: `sensors` (lm-sensors) lists temperatures with low, high, and critical limits per
-sensor, and supports `-j` for JSON output. NVIDIA recommends relying on `smond` (step 4) for hardware
-health and treating `sensors` as supporting detail. Its output varies by switch.
+sensor, and supports `-j` for JSON output. Vendor guidance favors `smond` (step 4) as the primary health source, so
+treat `sensors` as supporting detail. Its output varies by switch.
 
 ### 3. Fans
 
@@ -48,9 +48,9 @@ speed, and its airflow direction.
   expected to share one direction.
 - Every fan at maximum speed: when only one PSU is plugged in, fans run flat out. Check step 4
   before calling it a fan fault.
-- A fan tray pulled from a running switch, or a thermal overload, reboots the switch. Interfaces
-  then stay down until the switch is power cycled with the tray back in place, or the ambient
-  temperature comes back into range. The identifying log entry is a `determine-reset-reason`
+- A fan tray pulled from a running switch, or a thermal overload, reboots the switch. Recovery
+  takes a power cycle with the tray reseated, or a return to a normal ambient temperature; until
+  then no interface comes up. The identifying log entry is a `determine-reset-reason`
   message with the reboot cause `Thermal Overload: ASIC`.
 
 ### 4. Power supplies
@@ -61,9 +61,9 @@ unit-level view of the fans, PSUs, and temperature sensors that the `smond` serv
 PSU hardware version, model, serial number, state, and type.
 
 - PSU state not `ok` (`smonctl` shows other than `OK`): finding for that PSU.
-- `smonctl` shows `BAD` for a PSU on a switch that is powered off: a documented limitation, since
-  it has no `POWERED OFF` or `NOT DETECTED` value. Treat `BAD` from an unpowered switch as
-  inconclusive.
+- `smonctl` shows `BAD` for a PSU on a switch that is powered off: a documented limitation:
+  `smonctl` cannot tell an unpowered PSU from a failed one, so `BAD` is inconclusive when the
+  switch is off.
 - Fewer PSUs reported than the switch model is expected to have: finding, derived from the
   expected PSU count (no redundancy status is documented); also see step 3 for the fan effect.
 - PSU fan or PSU temperature sensors (`PSU<n>Fan1`, `PSU<n>Temp1` in `smonctl`) not `OK`: finding
@@ -72,8 +72,8 @@ PSU hardware version, model, serial number, state, and type.
 ### 5. Voltage
 
 Run `nv show platform environment voltage`. Report any sensor whose state is not `ok`. On the
-SN3700 and SN3700c, the `PSU-n-12V-RAIL-OUT` sensors always read as failed, a documented hardware
-limitation of those models; report them as that known condition, not as a new fault.
+SN3700 and SN3700c, the `PSU-n-12V-RAIL-OUT` sensors are documented to report a fault on those models because of a
+hardware limitation; report them as that known condition, not as a new fault.
 
 ### 6. Report
 
