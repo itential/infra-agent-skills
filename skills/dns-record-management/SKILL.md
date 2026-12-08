@@ -1,6 +1,6 @@
 ---
 name: dns-record-management
-description: Create, update, or delete a DNS record (A, AAAA, CNAME, MX, TXT, NS, SOA, PTR, SRV, CAA) on a supported DNS platform — AWS Route 53, Azure DNS, Cloudflare, Infoblox NIOS, BlueCat Horizon/DDI Orchestrator, BlueCat Address Manager, PowerDNS Authoritative Server, Akamai Edge DNS, GoDaddy, or Micetro — following RFC 1035/2136/1123 semantics and each platform's documented procedure. Use when a DNS record must be created, changed, or removed on one of these platforms. Assumes an authenticated API/WAPI client for the target platform is already available; this skill does not provision or authenticate that client. Does not cover DNS zone creation/deletion (see dns-zone-management), alias/traffic-routing record types (Route 53 alias records, Azure targetResource), creating DNSSEC record types directly (DS/DNSKEY), or NetBox IPAM (a separate capability — see references/INDEX.md). DNSSEC post-change housekeeping a platform requires (e.g. PowerDNS zone rectification) is in scope where its procedure documents it.
+description: Create, update, or delete a DNS record (A, AAAA, CNAME, MX, TXT, NS, SOA, PTR, SRV, CAA) on a supported DNS platform, following RFC 1035/2136/1123 semantics and each platform's documented procedure. The supported platforms are listed in references/INDEX.md; read it before concluding a platform is not covered. Use when a DNS record must be created, changed, or removed on one of those platforms. Assumes an authenticated API/WAPI client for the target platform is already available; this skill does not provision or authenticate that client. Does not cover DNS zone creation/deletion (see dns-zone-management), alias/traffic-routing record types (Route 53 alias records, Azure targetResource), creating DNSSEC record types directly (DS/DNSKEY), or NetBox IPAM (a separate capability — see references/INDEX.md). DNSSEC post-change housekeeping a platform requires (e.g. PowerDNS zone rectification) is in scope where its procedure documents it.
 argument-hint: "[platform] [action] [record_name] [record_type] [values...]"
 ---
 
@@ -13,8 +13,8 @@ procedure, field rules, and restrictions (`references/<platform>/procedure.md`).
 ## When to use this skill
 
 - A DNS record (A/AAAA/CNAME/MX/TXT/NS/SOA/PTR/SRV/CAA) needs to be created, updated, or deleted on
-  Route 53, Azure DNS, Cloudflare, Infoblox NIOS, BlueCat Horizon/DDI Orchestrator, BlueCat Address
-  Manager, PowerDNS, Akamai Edge DNS, GoDaddy, or Micetro.
+  Route 53, Azure DNS, Google Cloud DNS, Cloudflare, Infoblox NIOS, BlueCat Horizon/DDI Orchestrator,
+  BlueCat Address Manager, PowerDNS, Akamai Edge DNS, GoDaddy, or Micetro.
 - Not for creating the zone itself — see `dns-zone-management` for zone creation, SOA/NS
   configuration, and subdomain delegation. Also not for alias/traffic-routing record types, creating
   DNSSEC record types directly, or IP address space allocation (that's IPAM, not DNS record
@@ -59,7 +59,7 @@ are RFC-derived vs. platform-specific).
   rectification) is in scope, since it's a documented follow-up step to a record change, not a record
   type being created.
 - Does not cover NetBox or other IPAM (IP address space allocation) — see `references/INDEX.md`.
-- Platform coverage is exactly the ten vendors in `references/INDEX.md` — a platform not listed there
+- Platform coverage is exactly the eleven vendors in `references/INDEX.md` — a platform not listed there
   needs a new `references/<platform>/procedure.md` before this skill can be used for it.
 
 ## Contributing to this skill

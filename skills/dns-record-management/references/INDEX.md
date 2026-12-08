@@ -7,6 +7,7 @@ plus wire-level `endpoints.md` and, where the vendor has non-obvious per-type fi
 |---|---|---|---|
 | AWS Route 53 | `route53/` | Create/update(upsert)/delete a basic record, with propagation confirmation | Change-batch model, `PENDING`→`INSYNC` polling |
 | Azure DNS | `azure/` | Create/update/delete a record **set** (not a single record), add/remove within a set | Record-set (not record) model; zone-apex SOA/NS restrictions |
+| Google Cloud DNS | `google-cloud-dns/` | Create/read/patch/delete a record set; apply additions and deletions as one atomic change | Record-set model (name+type, all values together), names fully qualified with a trailing dot. Changes report `pending`/`done`. Apex NS/SOA cannot be deleted through the API. Routing-policy record sets, DNSSEC and private-zone features are not covered; record-operation quotas and the TTL minimum are not documented (marked in `procedure.md`). Also in `dns-zone-management`'s INDEX.md (zone lifecycle there, record sets here). |
 | Cloudflare | `cloudflare/` | Create a record (create-only) | Proxy-status gate requires operator confirmation |
 | Infoblox NIOS | `infoblox/` | Create/read/update/delete A/AAAA/CNAME/MX/TXT/PTR | `_ref`-addressed object model (WAPI); grounded in Infoblox's own official WAPI reference guide, with per-type field names cross-checked against Infoblox's generated WAPI object schema — see `procedure.md` for the one unconfirmed detail (exact duplicate-object error string) |
 | BlueCat Horizon / DDI Orchestrator | `bluecat/` | Create a record (create-only) | Record type is immutable once created; field names drawn from a secondary source — verify against the target instance |
@@ -32,6 +33,6 @@ DNSSEC-enabled zone. That is a required follow-up step to a record change, so it
 creating DNSSEC record types (DS/DNSKEY) directly is out of scope on every platform that offers them. DNSSEC-related
 post-change housekeeping is in scope where a platform's own record-change procedure requires it.
 
-**Apex SOA/NS and record addressing (Akamai Edge DNS, GoDaddy):** Akamai's documentation is silent on apex SOA/NS, so a restriction or auto-management there is not documented. Azure, Akamai, and GoDaddy address grouped records (record sets, type+name groups) rather than single records, so do not assume per-record addressing.
+**Apex SOA/NS and record addressing (Akamai Edge DNS, GoDaddy):** Akamai's documentation is silent on apex SOA/NS, so a restriction or auto-management there is not documented. Azure, Google Cloud DNS, Akamai, and GoDaddy address grouped records (record sets, type+name groups) rather than single records, so do not assume per-record addressing.
 
 **Apex SOA/NS (Micetro):** Micetro's documentation treats SOA and NS as ordinary record types and states no apex restriction. Apex SOA/NS restrictions apply only where a platform documents them.
