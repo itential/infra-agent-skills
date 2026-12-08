@@ -223,6 +223,7 @@ skills:
     vendors:
       - AWS Route 53
       - Azure DNS
+      - Google Cloud DNS
       - Cloudflare
       - Infoblox NIOS
       - BlueCat Horizon / DDI Orchestrator
@@ -243,6 +244,8 @@ skills:
     tags: [dns, zones, delegation]
     vendors:
       - AWS Route 53
+      - Azure DNS
+      - Google Cloud DNS
       - Cloudflare
       - PowerDNS Authoritative Server
     status: stable
@@ -503,6 +506,7 @@ skills:
       - CyberArk Privilege Cloud
       - AWS Secrets Manager
       - Azure Key Vault
+      - Google Cloud Secret Manager
       - Delinea Secret Server
     status: stable
 

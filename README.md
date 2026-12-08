@@ -58,8 +58,8 @@ the size. The full authoring rules are in [AGENTS.md](AGENTS.md).
 | Skill | Vendors covered |
 |---|---|
 | [`alert-monitor-management`](skills/alert-monitor-management/) | Datadog, New Relic, LogicMonitor, Paessler PRTG, Centreon, OP5 Monitor, Thruk |
-| [`dns-record-management`](skills/dns-record-management/) | Route 53, Azure DNS, Cloudflare, Infoblox NIOS, BlueCat Horizon, BlueCat Address Manager, PowerDNS, Akamai Edge DNS, GoDaddy, Micetro |
-| [`dns-zone-management`](skills/dns-zone-management/) | Route 53, Cloudflare, PowerDNS |
+| [`dns-record-management`](skills/dns-record-management/) | Route 53, Azure DNS, Google Cloud DNS, Cloudflare, Infoblox NIOS, BlueCat Horizon, BlueCat Address Manager, PowerDNS, Akamai Edge DNS, GoDaddy, Micetro |
+| [`dns-zone-management`](skills/dns-zone-management/) | Route 53, Azure DNS, Google Cloud DNS, Cloudflare, PowerDNS |
 | [`change-management`](skills/change-management/) | ServiceNow, Freshservice, Jira Service Management, BMC Helix ITSM |
 | [`software-upgrade-lifecycle`](skills/software-upgrade-lifecycle/) | Cisco IOS-XE, Cisco IOS XR, Arista EOS, Juniper Junos EX, Extreme EXOS, NVIDIA Cumulus Linux, Palo Alto Prisma SD-WAN |
 | [`ipam-allocation`](skills/ipam-allocation/) | NetBox, Infoblox NIOS, SolarWinds IPAM, Nautobot, Micetro, phpIPAM |
@@ -79,7 +79,7 @@ the size. The full authoring rules are in [AGENTS.md](AGENTS.md).
 | [`crm-contact-management`](skills/crm-contact-management/) | Salesforce |
 | [`dcim-asset-management`](skills/dcim-asset-management/) | NetTerrain (Graphical Networks), NetBox, Nautobot |
 | [`notifications`](skills/notifications/) | Slack, Cisco Webex, Microsoft Teams, Twilio, SendGrid, Mattermost |
-| [`secret-retrieval`](skills/secret-retrieval/) | HashiCorp Vault, 1Password (Connect API), CyberArk Conjur, CyberArk Privilege Cloud, AWS Secrets Manager, Azure Key Vault, Delinea Secret Server |
+| [`secret-retrieval`](skills/secret-retrieval/) | HashiCorp Vault, 1Password (Connect API), CyberArk Conjur, CyberArk Privilege Cloud, AWS Secrets Manager, Azure Key Vault, Google Cloud Secret Manager, Delinea Secret Server |
 | [`repository-pull-request-management`](skills/repository-pull-request-management/) | GitHub, GitLab, Bitbucket Cloud, Bitbucket Server & Data Center |
 | [`container-workload-deployment`](skills/container-workload-deployment/) | Kubernetes (apps/v1 Deployments), Docker Engine, Docker Hub |
 | [`zero-trust-access-policy-management`](skills/zero-trust-access-policy-management/) | Zscaler Internet Access (ZIA), Zscaler Private Access (ZPA), Netskope, Cloudflare One Gateway, Cloudflare One Access |
