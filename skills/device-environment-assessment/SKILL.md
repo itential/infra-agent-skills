@@ -16,8 +16,10 @@ documented procedure.
   temperatures, fans, power supplies, and power headroom on one switch or server.
 - Before adding load to a device or rack, to see current draw against capacity where the platform
   reports it.
-- Not for CPU, memory, or log screening, and not for trend or historical data held in a monitoring
-  system. Not for changing anything: thresholds, fan speed, and power limits are not modified.
+- Not for CPU, memory, log, core-file, or crashinfo screening, or for running pyATS health-check
+  processors as part of a pre- or post-change job — see `network-health-verification`. Not for trend
+  or historical data held in a monitoring system. Not for changing anything: thresholds, fan speed,
+  and power limits are not modified.
 
 ## Why this skill is read-only
 
@@ -56,7 +58,7 @@ where each platform documents it:
 
 ## Known limitations
 
-- Platform coverage is exactly the rows in `references/INDEX.md`.
+- Platform coverage is exactly the rows in `references/INDEX.md`. Cisco IOS XE and NX-OS have no procedure here.
 - Assesses one device at a time. It does not correlate across devices or racks.
 - Thresholds, sensor sets, and state names differ by hardware; the procedures say where a value
   must come from the device itself.
