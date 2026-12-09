@@ -1,6 +1,6 @@
 ---
 name: routing-troubleshooting
-description: Diagnose BGP session and route-propagation problems (session not establishing, session flapping, expected route missing from the table, unexpected best-path selection) by reading session and route state on a supported routing platform, and mapping observed state to the platform's own documented likely causes. Use when an agent needs to investigate why BGP isn't behaving as expected — not for configuring BGP, static routes, or routing policy from scratch (that is a create/update operation with a different shape; this skill is read-only diagnosis). Assumes an authenticated CLI/API session against the target device or controller is already available; this skill does not provision or authenticate it. No vendor coverage yet — see references/INDEX.md.
+description: Diagnose BGP session and route-propagation problems (session not establishing, session flapping, expected route missing from the table, unexpected best-path selection) by reading session and route state on a supported routing platform, and mapping observed state to the platform's own documented likely causes. Use when an agent needs to investigate why BGP isn't behaving as expected — not for configuring BGP, static routes, or routing policy from scratch (that is a create/update operation with a different shape; this skill is read-only diagnosis). Assumes an authenticated CLI/API session against the target device or controller is already available; this skill does not provision or authenticate it. The supported platforms are listed in references/INDEX.md.
 argument-hint: "[platform] [symptom: session_down|session_flapping|route_missing|unexpected_best_path] [peer/prefix identifier]"
 ---
 
@@ -30,12 +30,9 @@ This skill only reads session and route state, so it has **no destructive-action
 ## Universal concepts (shared BGP vocabulary — RFC 4271)
 
 The BGP session state machine's six named states — Idle, Connect, Active, OpenSent, OpenConfirm,
-Established — come from RFC 4271, and each vendor's own CLI reports them verbatim: Juniper Junos's `show bgp neighbor` output uses these exact six words for its State/Last state fields (confirmed in Juniper's command-reference documentation), and Cisco IOS-XE and FRRouting are consistent with this vocabulary, though the documentation used here gives less field-by-field confirmation than Juniper's — see each vendor's own `procedure.md` for exactly what is and isn't verified. Only Established has a consistent, universally-observed second meaning
-across all three vendors: once a session reaches Established, the same output field that showed the
-state name is commonly repurposed to show a route/prefix count instead (confirmed for both Cisco
-IOS-XE's summary-table state/PfxRcd column and Juniper's `show bgp summary` State field) — a numeric
-value in that field position is itself evidence the session is up, not evidence of anything about the
-state machine itself.
+Established — come from RFC 4271, and each vendor's own CLI reports them: Juniper Junos's `show bgp neighbor` output uses these exact six words for its State/Last state fields (confirmed in Juniper's command-reference documentation), and Arista EOS, Cisco IOS-XE and FRRouting are consistent with it, though the documentation used here gives less field-by-field confirmation than Juniper's — see each vendor's own `procedure.md` for exactly what is and isn't verified. A platform may abbreviate a state word in a summary view or describe a state's behavior differently from the RFC; its own file says so where it applies.
+
+Where a vendor's summary view reuses the state column for a route count once the session is Established, a numeric value there is evidence the session is up (confirmed for Cisco IOS-XE's summary-table state/PfxRcd column and Juniper's `show bgp summary` State field). This is not universal: some platforms keep prefix counters in separate columns, so check the platform's own file before reading a column that way.
 
 **Not universal — do not assume across vendors:**
 - The BGP best-path/route-selection tie-break order is NOT one universal algorithm, even though
@@ -44,12 +41,12 @@ state machine itself.
   and FRRouting's own documented orders differ in real, material ways — FRRouting's documented order
   inserts an administrative-distance check before weight (a step Cisco's documented order doesn't
   have at all) and a "prefer the already-selected eBGP path" stability tiebreaker that Cisco's
-  documented order also doesn't have. Treat the tie-break order as vendor-specific and always consult
+  documented order also doesn't have. Some platforms' documentation gives only part of the order. Treat the tie-break order as vendor-specific and always consult
   that vendor's own `procedure.md` rather than assuming one vendor's order generalizes.
 - Unverified: Junos's own active-route-selection tie-break order (see `references/juniper-junos/procedure.md`'s explicit-unknowns section); it is not safe to assume it matches either Cisco's or FRR's documented order just because the underlying concepts
   are similar.
 - There is no confirmed-universal set of session-establishment root causes (AS mismatch, TCP/179
-  reachability, authentication mismatch, hold-time mismatch) across these three vendors' own documentation — each vendor file states which specific causes its own source documents, and none of the three vendors' documentation used here gives a complete list covering all of these common real-world causes. Don't treat a cause documented for
+  reachability, authentication mismatch, hold-time mismatch) across these vendors' own documentation — each vendor file states which specific causes its own source documents, and none of the documentation used here gives a complete list covering all of these common real-world causes. Don't treat a cause documented for
   one vendor as automatically applicable to another without that vendor's own source confirming it.
 
 See `references/INDEX.md` for which platforms have a procedure, and each platform file for how it
@@ -73,7 +70,7 @@ implements this shape concretely, including exactly which of the above each vend
 
 ## Known limitations
 
-- No vendor coverage yet — see `references/INDEX.md`. A platform not listed there needs a new
+- Platform coverage is exactly the vendors in `references/INDEX.md`, and each vendor covers only the symptom categories its row lists. A platform not listed there needs a new
   reference file before this skill can be used for it.
 - Read-only diagnosis only. Does not configure, remediate, or reset anything — a caller who needs to
   act on a diagnosis (clear a session, change a policy) needs a separate configuration-change

@@ -71,7 +71,7 @@ the size. The full authoring rules are in [AGENTS.md](AGENTS.md).
 | [`load-balancing`](skills/load-balancing/) | F5 BIG-IP LTM, Citrix ADC/NetScaler, HAProxy, Cloudflare Load Balancing |
 | [`certificate-management`](skills/certificate-management/) | ACME (e.g. Let's Encrypt), HashiCorp Vault PKI, AWS Certificate Manager, DigiCert ONE Trust Lifecycle Manager, Sectigo Certificate Manager |
 | [`vpn-tunnel-management`](skills/vpn-tunnel-management/) | strongSwan, Palo Alto PAN-OS, Juniper SRX, Cisco ASA *(VTI tunnel creation only)*, Cloudflare WAN *(GRE and IPsec tunnels, tunnel health)* |
-| [`routing-troubleshooting`](skills/routing-troubleshooting/) | Cisco IOS-XE, Juniper Junos, FRRouting *(diagnostic: BGP session/route troubleshooting)* |
+| [`routing-troubleshooting`](skills/routing-troubleshooting/) | Cisco IOS-XE, Juniper Junos, FRRouting, Arista EOS *(diagnostic: BGP session/route troubleshooting)* |
 | [`evpn-vxlan-segment-provisioning`](skills/evpn-vxlan-segment-provisioning/) | FRRouting, NVIDIA Cumulus Linux *(Layer 2 and Layer 3 tenant segments on switch-configured EVPN-VXLAN fabrics)* |
 | [`interface-link-troubleshooting`](skills/interface-link-troubleshooting/) | Cisco IOS-XE, Juniper Junos, Arista EOS, FRRouting *(diagnostic: interface/link troubleshooting)* |
 | [`vulnerability-lookup`](skills/vulnerability-lookup/) | NVD (National Vulnerability Database), Cisco PSIRT openVuln API *(diagnostic: CVE/CVSS lookup)* |
@@ -100,7 +100,7 @@ the size. The full authoring rules are in [AGENTS.md](AGENTS.md).
 | [`log-query`](skills/log-query/) | Splunk *(search job, poll, paged results)*, Elasticsearch *(mapping, bounded search, hit-total qualification)*, AWS CloudWatch Logs *(Logs Insights start, poll, page)*, Google Cloud Logging *(entries list, page tokens)*, Grafana Loki *(stream check, bounded range query of log lines, window read in slices)*; all read-only |
 | [`cloud-security-group-audit`](skills/cloud-security-group-audit/) | AWS EC2 security groups, Azure network security groups, Google Cloud VPC firewall rules *(diagnostic, read-only: internet exposure, unattached groups, overlapping rules)* |
 
-**159** vendor references across **42** capabilities.
+**160** vendor references across **42** capabilities.
 
 See each skill's `references/INDEX.md` for the full vendor/platform breakdown and scope notes.
 

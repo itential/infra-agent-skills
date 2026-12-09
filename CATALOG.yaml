@@ -502,6 +502,7 @@ skills:
       - Cisco IOS-XE
       - Juniper Junos
       - FRRouting
+      - Arista EOS
     status: stable
 
   - id: sdwan-policy-management
