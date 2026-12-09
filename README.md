@@ -84,6 +84,7 @@ the size. The full authoring rules are in [AGENTS.md](AGENTS.md).
 | [`container-workload-deployment`](skills/container-workload-deployment/) | Kubernetes (apps/v1 Deployments), Docker Engine, Docker Hub |
 | [`zero-trust-access-policy-management`](skills/zero-trust-access-policy-management/) | Zscaler Internet Access (ZIA), Zscaler Private Access (ZPA), Netskope, Cloudflare One Gateway, Cloudflare One Access |
 | [`network-state-collection`](skills/network-state-collection/) | Cisco pyATS / Genie (parse commands, learn features, compare snapshots), IP Fabric and Forward Networks (read and compare platform snapshots), Arista CloudVision (read device inventory and events), Zabbix (read current host, interface, and item state), Auvik (read current discovered device and network state), Cisco ACI APIC (read fabric nodes, endpoints, faults, objects), AWS and Azure cloud network configuration *(read-only; AWS Network MCP server, Azure CLI)* |
+| [`device-environment-assessment`](skills/device-environment-assessment/) | NVIDIA Cumulus Linux, DMTF Redfish, Linux hwmon *(diagnostic: temperatures, fans, power supplies, power budget)* |
 | [`network-health-verification`](skills/network-health-verification/) | Cisco pyATS (Health Check, integrated job mode) |
 | [`incident-management`](skills/incident-management/) | ServiceNow *(incident create, update, assign, hold, resolve, reopen, close)*, PagerDuty *(incident create, acknowledge, reassign, escalate, snooze, merge, resolve, reopen)*, Opsgenie *(incident create, note, resolve, close, reopen, delete)*, Jira Service Management *(incident create, comment, assign, resolve, reopen)*, ManageEngine ServiceDesk Plus *(incident create, edit, assign, note, resolve, close)* |
 | [`connector-tunnel-management`](skills/connector-tunnel-management/) | Cloudflare Tunnel *(remotely managed `cloudflared` tunnels: publish, route, diagnose, retire)* |
@@ -98,7 +99,7 @@ the size. The full authoring rules are in [AGENTS.md](AGENTS.md).
 | [`log-query`](skills/log-query/) | Splunk *(search job, poll, paged results)*, Elasticsearch *(mapping, bounded search, hit-total qualification)*, AWS CloudWatch Logs *(Logs Insights start, poll, page)*, Google Cloud Logging *(entries list, page tokens)*, Grafana Loki *(stream check, bounded range query of log lines, window read in slices)*; all read-only |
 | [`cloud-security-group-audit`](skills/cloud-security-group-audit/) | AWS EC2 security groups, Azure network security groups, Google Cloud VPC firewall rules *(diagnostic, read-only: internet exposure, unattached groups, overlapping rules)* |
 
-**154** vendor references across **40** capabilities.
+**157** vendor references across **41** capabilities.
 
 See each skill's `references/INDEX.md` for the full vendor/platform breakdown and scope notes.
 
