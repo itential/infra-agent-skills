@@ -100,7 +100,7 @@ the size. The full authoring rules are in [AGENTS.md](AGENTS.md).
 | [`log-query`](skills/log-query/) | Splunk *(search job, poll, paged results)*, Elasticsearch *(mapping, bounded search, hit-total qualification)*, AWS CloudWatch Logs *(Logs Insights start, poll, page)*, Google Cloud Logging *(entries list, page tokens)*, Grafana Loki *(stream check, bounded range query of log lines, window read in slices)*; all read-only |
 | [`cloud-security-group-audit`](skills/cloud-security-group-audit/) | AWS EC2 security groups, Azure network security groups, Google Cloud VPC firewall rules *(diagnostic, read-only: internet exposure, unattached groups, overlapping rules)* |
 
-**160** vendor references across **42** capabilities.
+**163** vendor references across **42** capabilities.
 
 See each skill's `references/INDEX.md` for the full vendor/platform breakdown and scope notes.
 
