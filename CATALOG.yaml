@@ -426,6 +426,19 @@ skills:
       - Aruba ClearPass Policy Manager
     status: stable
 
+  - id: network-diagram
+    source: Garrett Masters (G Talks Tech)
+    title: Network Diagram
+    summary: Draws an editable draw.io diagram with physical, VLAN and subnet pages from saved show output or a spreadsheet of links.
+    url: https://github.com/GTalksTech/netops-skills/tree/main/plugins/network-ops/skills/network-diagram
+    skill_url: https://github.com/GTalksTech/netops-skills/blob/main/plugins/network-ops/skills/network-diagram/SKILL.md
+    category: network
+    tags: [diagram, topology, drawio, documentation]
+    vendors:
+      - Cisco IOS/IOS-XE
+      - Fortinet FortiGate
+    status: beta
+
   - id: network-health-verification
     source: Itential
     title: Network Health Verification
