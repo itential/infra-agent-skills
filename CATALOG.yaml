@@ -426,6 +426,19 @@ skills:
       - Aruba ClearPass Policy Manager
     status: stable
 
+  - id: network-health-check
+    source: Garrett Masters (G Talks Tech)
+    title: Network Health Check
+    summary: Checks hardware, redundancy, routing, links, spanning tree and logs, read-only, and reports findings worst first with evidence.
+    url: https://github.com/GTalksTech/netops-skills/tree/main/plugins/network-ops/skills/network-health-check
+    skill_url: https://github.com/GTalksTech/netops-skills/blob/main/plugins/network-ops/skills/network-health-check/SKILL.md
+    category: network
+    tags: [health-check, troubleshooting, routing, spanning-tree]
+    vendors:
+      - Cisco IOS/IOS-XE
+      - Fortinet FortiGate
+    status: beta
+
   - id: network-health-verification
     source: Itential
     title: Network Health Verification
