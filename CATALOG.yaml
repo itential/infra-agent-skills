@@ -458,6 +458,19 @@ skills:
       - Azure network (CLI)
     status: stable
 
+  - id: network-vuln-scan
+    source: Garrett Masters (G Talks Tech)
+    title: Network Vulnerability Scan
+    summary: Matches device software versions to published CVEs, checks whether the affected feature is on, and ranks what to patch first.
+    url: https://github.com/GTalksTech/netops-skills/tree/main/plugins/network-ops/skills/network-vuln-scan
+    skill_url: https://github.com/GTalksTech/netops-skills/blob/main/plugins/network-ops/skills/network-vuln-scan/SKILL.md
+    category: security
+    tags: [vulnerabilities, cve, patching, kev]
+    vendors:
+      - Cisco IOS/IOS-XE
+      - Fortinet FortiGate
+    status: draft
+
   - id: notifications
     source: Itential
     title: Notifications
