@@ -438,6 +438,19 @@ skills:
       - Cisco pyATS Health Check
     status: stable
 
+  - id: network-snapshot
+    source: Garrett Masters (G Talks Tech)
+    title: Network Snapshot
+    summary: Takes read-only snapshots of network devices over SSH, saves configs and stable state to Git, and explains what changed between runs.
+    url: https://github.com/GTalksTech/netops-skills/tree/main/plugins/network-ops/skills/network-snapshot
+    skill_url: https://github.com/GTalksTech/netops-skills/blob/main/plugins/network-ops/skills/network-snapshot/SKILL.md
+    category: network
+    tags: [snapshot, config-backup, change-detection, git]
+    vendors:
+      - Cisco IOS/IOS-XE
+      - Fortinet FortiGate
+    status: beta
+
   - id: network-state-collection
     source: Itential
     title: Network State Collection
