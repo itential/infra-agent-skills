@@ -438,6 +438,20 @@ skills:
       - Cisco pyATS Health Check
     status: stable
 
+  - id: network-pqc-readiness
+    source: Garrett Masters (G Talks Tech)
+    title: Network Post-Quantum Readiness
+    summary: "Read-only audit of post-quantum readiness from saved configs: where encryption is used, what each software release supports, and what to change first."
+    url: https://github.com/GTalksTech/netops-skills/tree/main/plugins/network-ops/skills/network-pqc-readiness
+    skill_url: https://github.com/GTalksTech/netops-skills/blob/main/plugins/network-ops/skills/network-pqc-readiness/SKILL.md
+    category: security
+    tags: [post-quantum, encryption, vpn, audit]
+    vendors:
+      - Cisco IOS-XE
+      - Fortinet FortiGate
+      - Check Point Gaia
+    status: stable
+
   - id: network-state-collection
     source: Itential
     title: Network State Collection
